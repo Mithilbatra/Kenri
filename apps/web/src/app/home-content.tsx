@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useI18n } from "./locale-provider";
 import { Icon } from "./ui-icon";
 
-export function HomeContent() {
+export function HomeContent({ showWorkspace }: { showWorkspace: boolean }) {
   const { t } = useI18n();
 
   return (
@@ -122,9 +122,13 @@ export function HomeContent() {
           <div className="update-grid">
             <article className="panel update">
               <p className="card-meta">{t("home.update_workflow_meta")}</p>
-              <h3><Link href="/workspace/" prefetch={false}>{t("home.update_workflow_title")}</Link></h3>
+              <h3>{showWorkspace
+                ? <Link href="/workspace/" prefetch={false}>{t("home.update_workflow_title")}</Link>
+                : t("home.update_workflow_title")}</h3>
               <p className="muted">{t("home.update_workflow_body")}</p>
-              <Link href="/workspace/" prefetch={false}>{t("catalog.open_workspace")} <Icon name="arrow" /></Link>
+              {showWorkspace
+                ? <Link href="/workspace/" prefetch={false}>{t("catalog.open_workspace")} <Icon name="arrow" /></Link>
+                : <a href="#checks">{t("nav.private_checks")} <Icon name="arrow" /></a>}
             </article>
             <article className="panel update">
               <p className="card-meta">{t("home.update_spec_meta")}</p>

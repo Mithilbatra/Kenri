@@ -408,7 +408,7 @@ setFacets(page.facets);
             <h3>{catalogCount === 0 ? t("catalog.empty_title") : t("catalog.empty_filtered_title")}</h3>
             <p>{catalogCount === 0 ? t("catalog.empty_body") : t("catalog.empty_filtered_body")}</p>
             {catalogCount === 0
-              ? <Link className="button secondary" href="/workspace/">{t("catalog.open_workspace")}</Link>
+              ? <Link className="button secondary" href={workspaceKey ? "/workspace/" : "/#checks"}>{t(workspaceKey ? "catalog.open_workspace" : "nav.private_checks")}</Link>
               : <button className="secondary" type="button" onClick={() => change(defaults)}>{t("catalog.reset_search")}</button>}
           </div>
         ) : (
